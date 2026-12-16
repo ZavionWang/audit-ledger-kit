@@ -1,0 +1,487 @@
+{
+  "schemaVersion": "0.1",
+  "generatedAt": "2026-12-16",
+  "note": "audit-ledger-kit v0.1 公开兼容表。id / label 为通用名；列名是表头指纹（用于按表头识别，不认文件名）。",
+  "tbMaps": [
+    {
+      "id": "cn_standard_2row",
+      "label": "中文标准双行表头（用友/金蝶式）",
+      "headerStart": 0,
+      "headerRows": 2,
+      "dataStart": 2,
+      "autoHeader": false,
+      "code": "科目代码",
+      "name": "科目名称",
+      "companyCol": null,
+      "companyStrip": null,
+      "codePattern": null,
+      "dirLeftOf": null,
+      "auxNames": null,
+      "groups": {
+        "年初余额": {
+          "borrow": "年初余额_借方",
+          "credit": "年初余额_贷方"
+        },
+        "本期发生额": {
+          "borrow": "本期发生额_借方",
+          "credit": "本期发生额_贷方"
+        },
+        "本年累计": {
+          "borrow": "本年累计_借方",
+          "credit": "本年累计_贷方"
+        },
+        "期末余额": {
+          "borrow": "期末余额_借方",
+          "credit": "期末余额_贷方"
+        }
+      },
+      "neededHeaders": [
+        "科目代码",
+        "科目名称",
+        "年初余额_借方",
+        "年初余额_贷方",
+        "本期发生额_借方",
+        "本期发生额_贷方",
+        "本年累计_借方",
+        "本年累计_贷方",
+        "期末余额_借方",
+        "期末余额_贷方"
+      ]
+    },
+    {
+      "id": "en_net_only",
+      "label": "英文净额式（单行表头，只有净额）",
+      "headerStart": 1,
+      "headerRows": 1,
+      "dataStart": 2,
+      "autoHeader": false,
+      "code": "Account",
+      "name": null,
+      "companyCol": null,
+      "companyStrip": null,
+      "codePattern": null,
+      "dirLeftOf": null,
+      "auxNames": null,
+      "groups": {
+        "本期发生额": {
+          "net": "PD Activity"
+        },
+        "期末余额": {
+          "net": "LTD Balance"
+        }
+      },
+      "neededHeaders": [
+        "Account",
+        "PD Activity",
+        "LTD Balance"
+      ]
+    },
+    {
+      "id": "multi_entity_loan",
+      "label": "多主体借款明细式（单行表头，一表多主体）",
+      "headerStart": 0,
+      "headerRows": 1,
+      "dataStart": 1,
+      "autoHeader": false,
+      "code": "科目号",
+      "name": "总账科目长文本",
+      "companyCol": "公司全名",
+      "companyStrip": null,
+      "codePattern": null,
+      "dirLeftOf": null,
+      "auxNames": [
+        "银行账号",
+        "借据号",
+        "借据名称",
+        "所属合同编码",
+        "所属合同名称",
+        "借据版本",
+        "合同编号",
+        "原币"
+      ],
+      "groups": {
+        "年初余额": {
+          "net": "年初余额(本币)"
+        },
+        "本期发生额": {
+          "borrow": "本期借方发生额(本币)",
+          "credit": "本期贷方发生额(本币)"
+        },
+        "本年累计": {
+          "borrow": "本年累计借方发生额(本币)",
+          "credit": "本年累计贷方发生额(本币)"
+        },
+        "期末余额": {
+          "net": "本期期末余额(本币)"
+        }
+      },
+      "neededHeaders": [
+        "科目号",
+        "总账科目长文本",
+        "银行账号",
+        "借据号",
+        "借据名称",
+        "所属合同编码",
+        "所属合同名称",
+        "借据版本",
+        "合同编号",
+        "原币",
+        "公司全名",
+        "年初余额(本币)",
+        "本期借方发生额(本币)",
+        "本期贷方发生额(本币)",
+        "本年累计借方发生额(本币)",
+        "本年累计贷方发生额(本币)",
+        "本期期末余额(本币)"
+      ]
+    },
+    {
+      "id": "net_debit_positive",
+      "label": "借正贷负净额式（期初/期末为净额）",
+      "headerStart": 0,
+      "headerRows": 1,
+      "dataStart": 1,
+      "autoHeader": false,
+      "code": "科目编号",
+      "name": "科目名称",
+      "companyCol": null,
+      "companyStrip": null,
+      "codePattern": null,
+      "dirLeftOf": null,
+      "auxNames": null,
+      "groups": {
+        "年初余额": {
+          "net": "期初借方(贷方余额为负)"
+        },
+        "本期发生额": {
+          "borrow": "本期发生借方",
+          "credit": "本期发生贷方"
+        },
+        "期末余额": {
+          "net": "期末借方(贷方余额为负)"
+        }
+      },
+      "neededHeaders": [
+        "科目编号",
+        "科目名称",
+        "期初借方(贷方余额为负)",
+        "本期发生借方",
+        "本期发生贷方",
+        "期末借方(贷方余额为负)"
+      ]
+    },
+    {
+      "id": "sap_local",
+      "label": "SAP 式 · 本位币",
+      "headerStart": 0,
+      "headerRows": 1,
+      "dataStart": 1,
+      "autoHeader": false,
+      "code": "总账科目编码",
+      "name": "总账科目长文本",
+      "companyCol": "公司名称",
+      "companyStrip": null,
+      "codePattern": null,
+      "dirLeftOf": null,
+      "auxNames": null,
+      "groups": {
+        "年初余额": {
+          "net": "期初余额(本位币)"
+        },
+        "本期发生额": {
+          "borrow": "本期借方(本位币)",
+          "credit": "本期贷方(本位币)",
+          "net": "以本币计的累计金额"
+        },
+        "期末余额": {
+          "net": "以本币计的累计余额金额"
+        }
+      },
+      "neededHeaders": [
+        "总账科目编码",
+        "总账科目长文本",
+        "公司名称",
+        "期初余额(本位币)",
+        "本期借方(本位币)",
+        "本期贷方(本位币)",
+        "以本币计的累计金额",
+        "以本币计的累计余额金额"
+      ]
+    },
+    {
+      "id": "sap_second",
+      "label": "SAP 式 · 第二本位币",
+      "headerStart": 0,
+      "headerRows": 1,
+      "dataStart": 1,
+      "autoHeader": false,
+      "code": "总账科目编码",
+      "name": "总账科目长文本",
+      "companyCol": "公司名称",
+      "companyStrip": null,
+      "codePattern": null,
+      "dirLeftOf": null,
+      "auxNames": null,
+      "groups": {
+        "年初余额": {
+          "net": "期初余额(第二本位币)"
+        },
+        "本期发生额": {
+          "borrow": "本期借方(第二本位币)",
+          "credit": "本期贷方(第二本位币)",
+          "net": "以第二本位币计的余额金额"
+        },
+        "期末余额": {
+          "net": "以第二本位币计的累计余额金额"
+        }
+      },
+      "neededHeaders": [
+        "总账科目编码",
+        "总账科目长文本",
+        "公司名称",
+        "期初余额(第二本位币)",
+        "本期借方(第二本位币)",
+        "本期贷方(第二本位币)",
+        "以第二本位币计的余额金额",
+        "以第二本位币计的累计余额金额"
+      ]
+    },
+    {
+      "id": "kingdee_direction_2row",
+      "label": "金蝶「直接打印」式（两行表头；净额 + 方向列；含累计）",
+      "headerStart": 7,
+      "headerRows": 2,
+      "autoHeader": true,
+      "code": "科目编码",
+      "name": "科目名称",
+      "companyCol": "核算账簿名称",
+      "companyStrip": [
+        "-人民币账簿",
+        "-基准账簿",
+        "-基准帐簿",
+        "-外币账簿",
+        "-美元账簿"
+      ],
+      "codePattern": "^\\d+$",
+      "dirLeftOf": [
+        "年初余额",
+        "期末余额"
+      ],
+      "auxNames": null,
+      "groups": {
+        "年初余额": {
+          "net": "期初余额_原币"
+        },
+        "本期发生额": {
+          "borrow": "本期借方_原币",
+          "credit": "本期贷方_原币"
+        },
+        "本年累计": {
+          "borrow": "借方累计_原币",
+          "credit": "贷方累计_原币"
+        },
+        "期末余额": {
+          "net": "期末余额_原币"
+        }
+      },
+      "neededHeaders": [
+        "科目编码",
+        "科目名称",
+        "核算账簿名称",
+        "期初余额_原币",
+        "本期借方_原币",
+        "本期贷方_原币",
+        "借方累计_原币",
+        "贷方累计_原币",
+        "期末余额_原币"
+      ]
+    },
+    {
+      "id": "kingdee_aux_balance",
+      "label": "金蝶科目辅助余额表（辅助行；方向列取符号）",
+      "headerStart": 3,
+      "headerRows": 2,
+      "autoHeader": true,
+      "code": "科目编码",
+      "name": "科目名称",
+      "companyCol": "核算账簿名称",
+      "companyStrip": [
+        "-基准账簿",
+        "-基准帐簿"
+      ],
+      "codePattern": "^\\d+$",
+      "dirLeftOf": [
+        "年初余额",
+        "期末余额"
+      ],
+      "auxNames": [
+        "辅助核算"
+      ],
+      "groups": {
+        "年初余额": {
+          "net": "期初余额"
+        },
+        "本期发生额": {
+          "borrow": "本期借方",
+          "credit": "本期贷方"
+        },
+        "期末余额": {
+          "net": "期末余额"
+        }
+      },
+      "neededHeaders": [
+        "科目编码",
+        "科目名称",
+        "辅助核算",
+        "核算账簿名称",
+        "期初余额",
+        "本期借方",
+        "本期贷方",
+        "期末余额"
+      ]
+    }
+  ],
+  "jePresets": [
+    {
+      "key": "A",
+      "label": "A 类 · 中文标准导出（用友/金蝶式）",
+      "subject": "科目编码",
+      "subjectName": "科目名称",
+      "amount": {
+        "kind": "twoCols",
+        "dr": "借方",
+        "cr": "贷方"
+      },
+      "voucherKey": [
+        "公司",
+        "期间",
+        "凭证类型",
+        "凭证号"
+      ],
+      "date": "记账日期",
+      "period": "期间",
+      "voucherType": "凭证类型",
+      "voucherNo": "凭证号",
+      "memo": [
+        "摘要"
+      ],
+      "dim": null,
+      "companySource": null,
+      "headers": null
+    },
+    {
+      "key": "B",
+      "label": "B 类 · 英文导出（单列带符号金额）",
+      "subject": "Account",
+      "subjectName": "Account Description",
+      "amount": {
+        "kind": "signedOne",
+        "col": "Base Amount",
+        "positiveIsDebit": true
+      },
+      "voucherKey": [
+        "GL BU",
+        "Year",
+        "Accounting Period",
+        "Journal ID"
+      ],
+      "date": "Journal Date",
+      "period": "Accounting Period",
+      "voucherType": "",
+      "voucherNo": "Journal ID",
+      "memo": [
+        "Line Description",
+        "Description"
+      ],
+      "dim": null,
+      "companySource": null,
+      "headers": null
+    },
+    {
+      "key": "C",
+      "label": "C 类 · SAP 式中文导出（宽表）",
+      "subject": "会计科目",
+      "subjectName": "会计科目名称",
+      "amount": {
+        "kind": "flagCols",
+        "flag": "借方/贷方",
+        "debitFlags": [
+          "S",
+          "借",
+          "D",
+          "1"
+        ],
+        "dr": "借方本币金额",
+        "cr": "贷方本币金额"
+      },
+      "voucherKey": [
+        "公司代码",
+        "会计年度",
+        "凭证编码"
+      ],
+      "date": "过账日期",
+      "period": "会计期间",
+      "voucherType": "凭证类型",
+      "voucherNo": "凭证编码",
+      "memo": [
+        "行项目摘要",
+        "凭证摘要"
+      ],
+      "dim": null,
+      "companySource": null,
+      "headers": null
+    },
+    {
+      "key": "D",
+      "label": "D 类 · 总账分录报表式（宽表，科目代码 + 控制号）",
+      "subject": "科目代码",
+      "subjectName": "科目名称",
+      "amount": {
+        "kind": "twoCols",
+        "dr": "借方金额",
+        "cr": "贷方金额"
+      },
+      "voucherKey": [
+        "控制号"
+      ],
+      "date": "凭证日期",
+      "period": "会计期",
+      "voucherType": "",
+      "voucherNo": "控制号",
+      "memo": [
+        "摘要"
+      ],
+      "dim": null,
+      "companySource": null,
+      "headers": null
+    },
+    {
+      "key": "E",
+      "label": "E 类 · SAP 分类账式（单列带符号，本位币）",
+      "subject": "总账科目",
+      "subjectName": "总账科目：短文本",
+      "amount": {
+        "kind": "signedOne",
+        "col": "公司代码货币价值",
+        "positiveIsDebit": true
+      },
+      "voucherKey": [
+        "公司代码",
+        "凭证日期",
+        "凭证类型",
+        "凭证编号"
+      ],
+      "date": "凭证日期",
+      "period": "",
+      "voucherType": "凭证类型",
+      "voucherNo": "凭证编号",
+      "memo": [
+        "文本",
+        "凭证抬头文本"
+      ],
+      "dim": "职能范围",
+      "companySource": null,
+      "headers": null
+    }
+  ]
+}
